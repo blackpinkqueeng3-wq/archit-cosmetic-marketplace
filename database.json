@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "id": "admin",
+      "name": "Archit Admin",
+      "phone": "8858824277",
+      "email": "admin@architcosmetic.local",
+      "passwordHash": "95cb6d7bf0ddf7479009f79cbfa249e025107063cc8a139daa831fa025b602104850ad73979772d5bd560d78592eef47b6476e3b7c65b4df648654f5dbe3a243",
+      "role": "admin",
+      "createdAt": "2026-08-18T10:04:17.354Z"
+    }
+  ],
+  "products": [],
+  "orders": [],
+  "sessions": {}
+}

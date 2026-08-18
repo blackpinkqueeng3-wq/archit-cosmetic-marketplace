@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archit Cosmetic Marketplace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fffdf8;color:#222}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid #d4af37;padding:13px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:0 3px 18px #0001}
+.logo{font:bold 24px Georgia;color:#a47700}.logo small{display:block;font:9px Arial;letter-spacing:3px;text-align:center;color:#777}
+nav a{margin:0 7px;text-decoration:none;color:#333;font-weight:bold}.actions{display:flex;gap:7px}.btn{border:1px solid #c99d24;background:#fff;padding:10px 14px;border-radius:22px;cursor:pointer;font-weight:bold;color:#8b6500}.gold{background:linear-gradient(135deg,#a97700,#f4d66b,#a97700);color:#fff;border:0}
+.hero{text-align:center;padding:80px 20px;background:radial-gradient(circle,#fff0b0,#fffdf8 65%);min-height:480px;display:grid;place-items:center}
+.crown{font-size:60px}.hero h1{font:clamp(42px,8vw,82px) Georgia;color:#aa7b00;margin:10px}.hero h2{letter-spacing:4px;color:#555}.hero p{max-width:720px;line-height:1.8;color:#666}
+section{padding:55px 5%}.title{text-align:center;margin-bottom:28px}.title h2{font:36px Georgia;color:#a47700}.search{width:min(700px,100%);display:block;margin:0 auto 25px;padding:14px 18px;border:1px solid #d4af37;border-radius:30px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:20px}.card{background:#fff;border:1px solid #ead99d;border-radius:17px;overflow:hidden;box-shadow:0 7px 25px #0000000b}.card img{width:100%;height:210px;object-fit:cover;background:#f5eedc}.card-body{padding:16px}.brand{font-size:12px;color:#a47700;font-weight:bold}.card h3{font:20px Georgia;margin:7px 0}.price{font-size:22px;color:#986d00;font-weight:bold;margin:10px 0}.muted{color:#777}.wide{max-width:850px;margin:auto;background:#fff8df;border:1px solid #ead99d;border-radius:18px;padding:25px}
+footer{text-align:center;padding:30px;background:#fff;border-top:1px solid #e5d39a;color:#777}.modal{display:none;position:fixed;inset:0;background:#0008;z-index:100;align-items:center;justify-content:center;padding:15px}.box{width:min(760px,100%);max-height:92vh;overflow:auto;background:#fff;border:2px solid #d4af37;border-radius:20px;padding:25px;position:relative}.close{position:absolute;right:14px;top:7px;border:0;background:none;font-size:28px;cursor:pointer;color:#a47700}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.form{display:grid;gap:9px}.form input,.form textarea,.form select{padding:12px;border:1px solid #ddd;border-radius:9px;font-size:15px}.form textarea{min-height:90px}.row{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}.grow{flex:1}.total{text-align:right;font-size:22px;font-weight:bold;color:#986d00;margin:15px}.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{padding:17px;background:#fff8df;border:1px solid #ead99d;border-radius:14px;text-align:center}.stat b{display:block;font-size:25px;color:#a47700}.adminbox{border:1px solid #ead99d;border-radius:13px;padding:14px;margin:10px 0}.danger{color:#b22}.ok{color:#287b3b}@media(max-width:760px){header{flex-wrap:wrap;justify-content:center}nav{width:100%;text-align:center}.actions{justify-content:center}.hero h1{font-size:48px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ARCHIT COSMETIC<small>MARKETPLACE</small></div>
+<nav><a href="#home">Home</a><a href="#products">Products</a><a href="#seller">Sell</a></nav>
+<div class="actions"><button class="btn" id="accountBtn" onclick="openAccount()">👤 Account</button><button class="btn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button></div>
+</header>
+
+<section class="hero" id="home"><div><div class="crown">👑</div><h1>Archit Cosmetic</h1><h2>BEAUTY • STYLE • ELEGANCE</h2><p>Miyapur, Jaunpur का royal beauty marketplace — cosmetics, skincare, haircare, fragrance, jewellery और beauty accessories.</p><button class="btn gold" onclick="document.querySelector('#products').scrollIntoView()">SHOP NOW</button></div></section>
+
+<section id="products"><div class="title"><h2>Beauty Collection</h2><p>Products, brands और prices</p></div><input class="search" id="search" oninput="showProducts()" placeholder="🔎 Product या company search करें..."><div class="grid" id="productGrid"></div></section>
+
+<section id="seller"><div class="title"><h2>🏪 Become a Seller</h2><p>अपना product बेचें</p></div><div class="wide"><p>Seller account बनाकर product का नाम, company, price, cost, stock और photo डाल सकते हैं। Product Admin approval के बाद marketplace में दिखाई देगा।</p><button class="btn gold" onclick="openAccount('seller')">SELLER ACCOUNT बनाएं</button></div></section>
+
+<footer><b>Archit Cosmetic Marketplace</b><br>Miyapur, Jaunpur • 📞 8858824277<div style="margin-top:10px;font-size:13px;color:#8b6500">🔒 Your account, cart and marketplace data are saved on this browser.</div></footer>
+
+<div class="modal" id="accountModal"><div class="box"><button class="close" onclick="closeM('accountModal')">×</button><h2>👤 Account</h2><div class="tabs"><button class="btn" onclick="auth('login')">Login</button><button class="btn" onclick="auth('customer')">Customer Signup</button><button class="btn" onclick="auth('seller')">Seller Signup</button><button class="btn" onclick="auth('admin')">Admin</button></div><div id="authBody"></div></div></div>
+
+<div class="modal" id="cartModal"><div class="box"><button class="close" onclick="closeM('cartModal')">×</button><h2>🛒 Cart & Checkout</h2><div id="cartBody"></div></div></div>
+
+<div class="modal" id="dashboardModal"><div class="box"><button class="close" onclick="closeM('dashboardModal')">×</button><div id="dashboard"></div></div></div>
+
+<script>
+const ADMIN_PHONE="918858824277";
+let products=JSON.parse(localStorage.getItem("ac_products")||"null");
+let users=JSON.parse(localStorage.getItem("ac_users")||"[]");
+let orders=JSON.parse(localStorage.getItem("ac_orders")||"[]");
+let cart=JSON.parse(localStorage.getItem("ac_cart")||"[]");
+let me=JSON.parse(localStorage.getItem("ac_me")||"null");
+
+const demo=[
+["Lipstick","Lakmé","Makeup",199,"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80"],
+["Foundation","Lakmé","Makeup",399,"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80"],
+["Face Cream","Pond's","Skincare",249,"https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=700&q=80"],
+["Face Wash","Himalaya","Skincare",199,"https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80"],
+["Sunscreen","Mamaearth","Skincare",399,"https://images.unsplash.com/photo-1556229010-aa3e2f7f3a6b?auto=format&fit=crop&w=700&q=80"],
+["Aloe Vera Gel","Patanjali","Skincare",149,"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=80"],
+["Shampoo","L'Oréal","Haircare",349,"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80"],
+["Hair Serum","Streax","Haircare",299,"https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=700&q=80"],
+["Perfume","Bella Vita","Fragrance",599,"https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80"],
+["Body Mist","Engage","Fragrance",349,"https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80"],
+["Nail Polish","Colorbar","Nails",149,"https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80"],
+["Makeup Brush Set","Swiss Beauty","Makeup Tools",499,"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80"],
+["Bangles Set","Fashion Jewellery","Bangles",299,"https://images.unsplash.com/photo-1619119069152-a2b331eb392a?auto=format&fit=crop&w=700&q=80"],
+["Earrings","Fashion Jewellery","Jewellery",199,"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80"],
+["Kajal","Lakmé","Eye Makeup",149,"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80"],
+["Eyeliner","Maybelline","Eye Makeup",199,"https://images.unsplash.com/photo-1631214524020-7e18dbf3f4d6?auto=format&fit=crop&w=700&q=80"],
+["Blush","Swiss Beauty","Makeup",249,"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=80"],
+["Moisturizer","Nivea","Skincare",299,"https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=700&q=80"]
+];
+if(!products){products=demo.map((x,i)=>({id:i+1,name:x[0],brand:x[1],cat:x[2],price:x[3],image:x[4],seller:"Archit Cosmetic",status:"approved",stock:100,cost:0}));save();}
+if(!users.some(u=>u.email==="admin@architcosmetic.local")){users.push({id:"admin",name:"Archit Admin",email:"admin@architcosmetic.local",phone:"8858824277",password:"Admin@12345",role:"admin"});saveUsers();}
+
+/* ===== SAVABLE STORAGE: IndexedDB + localStorage fallback ===== */
+const AC_DB="ArchitCosmeticMarketplaceDB";
+let acDBPromise=(async()=>{try{
+  if(!indexedDB)return null;
+  return await new Promise((resolve)=>{
+    const r=indexedDB.open(AC_DB,1);
+    r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains("data"))r.result.createObjectStore("data");};
+    r.onsuccess=()=>resolve(r.result); r.onerror=()=>resolve(null);
+  });
+}catch(e){return null}})();
+
+async function acPut(key,value){
+  try{const db=await acDBPromise;if(db)await new Promise((ok,no)=>{
+    const t=db.transaction("data","readwrite");t.objectStore("data").put(value,key);t.oncomplete=ok;t.onerror=no;
+  });}catch(e){}
+  try{localStorage.setItem("ac_"+key,JSON.stringify(value));}catch(e){}
+}
+async function acGet(key,fallback){
+  try{const db=await acDBPromise;if(db){const v=await new Promise((ok,no)=>{
+    const t=db.transaction("data","readonly"),r=t.objectStore("data").get(key);r.onsuccess=()=>ok(r.result);r.onerror=no;
+  });if(v!==undefined)return v;}}catch(e){}
+  try{const v=localStorage.getItem("ac_"+key);return v?JSON.parse(v):fallback}catch(e){return fallback}
+}
+function save(){acPut("products",products);}
+function saveUsers(){acPut("users",users);}
+function saveOrders(){acPut("orders",orders);}
+function saveCart(){acPut("cart",cart);document.getElementById("count").innerText=cart.reduce((a,x)=>a+x.qty,0);}
+function saveMe(){if(me)acPut("me",me);else{try{localStorage.removeItem("ac_me")}catch(e){}}}
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
+
+function showProducts(){
+let q=(document.getElementById("search").value||"").toLowerCase();
+let list=products.filter(p=>p.status==="approved"&&p.stock>0&&(p.name+" "+p.brand+" "+p.cat).toLowerCase().includes(q));
+document.getElementById("productGrid").innerHTML=list.map(p=>`<div class="card"><img src="${p.image}" alt="${esc(p.name)}"><div class="card-body"><div class="brand">${esc(p.brand)} • ${esc(p.cat)}</div><h3>${esc(p.name)}</h3><div class="price">₹${p.price}</div><div class="muted">Stock: ${p.stock}</div><button class="btn gold" style="width:100%;margin-top:10px" onclick="add(${p.id})">🛒 Add to Cart</button></div></div>`).join("")||"<p>No product found.</p>";
+}
+function add(id){let p=products.find(x=>x.id===id),x=cart.find(x=>x.id===id);if(x)x.qty++;else cart.push({id,qty:1});saveCart();alert("Product cart में add हो गया.");}
+function openCart(){document.getElementById("cartModal").style.display="flex";renderCart();}
+function renderCart(){
+if(!cart.length){document.getElementById("cartBody").innerHTML="<p>Cart खाली है.</p>";return}
+let total=0;
+let rows=cart.map((x,i)=>{let p=products.find(y=>y.id===x.id);if(!p)return "";total+=p.price*x.qty;return `<div class="row"><div class="grow"><b>${esc(p.name)}</b><br>₹${p.price} × ${x.qty}</div><button class="btn" onclick="changeQty(${i},-1)">−</button><button class="btn" onclick="changeQty(${i},1)">+</button><button class="btn" onclick="cart.splice(${i},1);saveCart();renderCart()">✕</button></div>`}).join("");
+document.getElementById("cartBody").innerHTML=rows+`<div class="total">Total: ₹${total}</div><button class="btn gold" style="width:100%" onclick="checkout()">📦 Proceed to Checkout</button>`;
+}
+function changeQty(i,n){cart[i].qty+=n;if(cart[i].qty<1)cart.splice(i,1);saveCart();renderCart();}
+
+function openAccount(mode="login"){
+  if(me && !mode){ if(me.role==="customer")customerDash(); else if(me.role==="seller")sellerDash(); else if(me.role==="admin")adminDash(); return; }
+  document.getElementById("accountModal").style.display="flex";auth(mode);
+}
+function auth(mode){
+let title=mode==="seller"?"Seller Signup":mode==="customer"?"Customer Signup":mode==="admin"?"Admin Login":"Login";
+document.getElementById("authBody").innerHTML=`<h3>${title}</h3><form class="form" onsubmit="submitAuth(event,'${mode}')">
+${mode!=="login"&&mode!=="admin"?'<input id="aname" placeholder="Name / Shop name" required><input id="aphone" placeholder="Mobile number" required>':""}
+<input id="aemail" type="email" placeholder="Email" required><input id="apass" type="password" placeholder="Password" required>
+<button class="btn gold">${title}</button></form>`;
+}
+async function submitAuth(e,mode){
+  e.preventDefault();
+  let email=document.getElementById("aemail").value.toLowerCase(),pass=document.getElementById("apass").value;
+  try{
+    if(mode==="admin"){
+      const r=await onlineLogin({email,password:pass});
+      me=r.user;saveMe();closeM("accountModal");afterLogin();return;
+    }
+    if(mode==="login"){
+      const r=await onlineLogin({email,password:pass});
+      me=r.user;saveMe();closeM("accountModal");afterLogin();return;
+    }
+    const payload={
+      name:document.getElementById("aname").value,
+      phone:document.getElementById("aphone").value,
+      email,password:pass,role:mode
+    };
+    const r=await onlineSignup(payload);
+    me=r.user;saveMe();closeM("accountModal");updateAccountButton();
+    alert(mode==="seller"?"Seller account बन गया. अब अपना product add करें.":"Customer account बन गया.");
+    afterLogin();
+  }catch(err){
+    alert(err.message);
+  }
+}
+function updateAccountButton(){
+  const b=document.getElementById("accountBtn");
+  if(!b)return;
+  b.textContent=me ? "👤 "+(me.name||"My Account") : "👤 Account";
+}
+function customerDash(){
+  document.getElementById("dashboardModal").style.display="flex";
+  const mine=orders.filter(o=>o.customerId===me.id);
+  document.getElementById("dashboard").innerHTML=`<h2>👤 My Account</h2>
+  <div class="statgrid"><div class="stat"><b>${esc(me.name)}</b>Name</div><div class="stat"><b>${mine.length}</b>Orders</div><div class="stat"><b>₹${mine.reduce((a,o)=>a+Number(o.total||0),0).toFixed(0)}</b>Total</div></div>
+  <h3>My Orders</h3>${mine.map(o=>`<div class="adminbox"><b>Order #${esc(o.id)}</b> • ₹${o.total}<br>📦 ${esc(o.status)} • 💳 ${esc(o.payment)}<br>📍 ${esc(o.address)}, ${esc(o.city)}, ${esc(o.pin)}<br>${o.items.map(i=>esc(i.product)+" × "+i.qty).join(", ")}</div>`).join("")||"<p>No orders yet.</p>"}
+  <button class="btn" onclick="logout()">Logout</button>`;
+}
+function afterLogin(){updateAccountButton();if(me.role==="seller")sellerDash();else if(me.role==="admin")adminDash();else if(me.role==="customer")customerDash();}
+
+function checkout(){
+if(!me||me.role!=="customer"){alert("Checkout के लिए Customer account login करें.");openAccount();return}
+document.getElementById("cartBody").innerHTML=`<h3>Delivery & Payment</h3><form class="form" onsubmit="placeOrder(event)">
+<input id="cname" value="${esc(me.name)}" placeholder="Name" required><input id="cphone" value="${esc(me.phone)}" placeholder="Mobile" required>
+<textarea id="caddress" placeholder="Full address / house / street" required></textarea><input id="ccity" placeholder="City / Village" required><input id="cpin" placeholder="PIN code" required>
+<select id="pay"><option>Cash on Delivery</option><option>Online / UPI</option></select>
+<p class="muted">Online payment selection is ready; real payment collection needs a payment gateway integration.</p>
+<button class="btn gold">PLACE ORDER</button></form>`;
+}
+async function placeOrder(e){
+  e.preventDefault();
+  let items=cart.map(x=>{let p=products.find(y=>y.id===x.id);return {productId:p.id,product:p.name,qty:x.qty,price:p.price,seller:p.seller}});
+  let total=items.reduce((a,x)=>a+x.qty*x.price,0);
+  let payload={
+    name:document.getElementById("cname").value,
+    phone:document.getElementById("cphone").value,
+    address:document.getElementById("caddress").value,
+    city:document.getElementById("ccity").value,
+    pin:document.getElementById("cpin").value,
+    payment:document.getElementById("pay").value,
+    total,items
+  };
+  try{
+    const r=await onlineCreateOrder(payload);
+    orders.unshift(r.order);saveOrders();cart=[];saveCart();closeM("cartModal");
+    let msg=`NEW ORDER - ARCHIT COSMETIC%0AOrder #${r.order.id}%0ACustomer: ${payload.name}%0APhone: ${payload.phone}%0AAddress: ${payload.address}, ${payload.city}, ${payload.pin}%0APayment: ${payload.payment}%0ATotal: ₹${payload.total}%0A%0A${items.map(i=>i.product+" x "+i.qty).join("%0A")}`;
+    alert("Order successfully online database में save हो गया।");
+    window.open("https://wa.me/"+ADMIN_PHONE+"?text="+msg,"_blank");
+    await onlineLoad();
+  }catch(err){alert("Order save नहीं हुआ: "+err.message);}
+}
+
+function sellerDash(){
+document.getElementById("dashboardModal").style.display="flex";
+let mine=products.filter(p=>p.sellerId===me.id);
+document.getElementById("dashboard").innerHTML=`<h2>🏪 Seller Dashboard</h2><p>Welcome, <b>${esc(me.name)}</b></p>
+<h3>Add Product</h3><form class="form" onsubmit="addSellerProduct(event)">
+<input id="pn" placeholder="Product name" required><input id="pb" placeholder="Company / Brand name" required><input id="pc" placeholder="Category" required>
+<input id="pp" type="number" placeholder="Selling price ₹" required><input id="cost" type="number" placeholder="Your cost price ₹"><input id="stock" type="number" placeholder="Stock" required>
+<input id="pimg" type="file" accept="image/*" required><textarea id="pd" placeholder="Description"></textarea><button class="btn gold">Add Product</button></form>
+<h3>My Products</h3>${mine.length?mine.map(p=>`<div class="adminbox"><b>${esc(p.name)}</b> • ${esc(p.brand)} • ₹${p.price}<br>Stock: ${p.stock} • Status: <b>${p.status}</b><br><button class="btn" onclick="deleteSellerProduct(${p.id})">Delete</button></div>`).join(""):"<p>No products yet.</p>"}
+<h3>My Orders</h3>${orders.filter(o=>o.items.some(i=>i.seller===me.name)).map(o=>`<div class="adminbox">Order #${o.id} • ₹${o.total}<br>${o.name} • ${o.status} • ${o.payment}</div>`).join("")||"<p>No orders yet.</p>"}`;
+}
+async function addSellerProduct(e){
+  e.preventDefault();
+  let file=document.getElementById("pimg").files[0];
+  if(!file)return;
+  let reader=new FileReader();
+  reader.onload=async()=>{
+    try{
+      const payload={
+        name:pn.value,brand:pb.value,cat:pc.value,price:+pp.value,
+        cost:+cost.value||0,stock:+stock.value,image:reader.result,
+        description:pd.value
+      };
+      const r=await onlineCreateProduct(payload);
+      products.unshift(r.product);save();alert("Product server पर save हो गया और Admin approval के लिए चला गया.");sellerDash();showProducts();
+    }catch(err){alert("Product save नहीं हुआ: "+err.message);}
+  };
+  reader.readAsDataURL(file);
+}
+
+async function deleteSellerProduct(id){
+  const p=products.find(x=>x.id===id);
+  if(!p||p.sellerId!==me.id)return;
+  if(confirm("यह product delete करना है?")){
+    try{await onlineDeleteProduct(id);products=products.filter(x=>x.id!==id);save();sellerDash();showProducts();}
+    catch(e){alert(e.message);}
+  }
+}
+
+function adminDash(){
+document.getElementById("dashboardModal").style.display="flex";
+let sales=orders.reduce((a,o)=>a+o.total,0),commission=sales*.10;
+document.getElementById("dashboard").innerHTML=`<h2>👑 Admin Panel</h2><div class="statgrid">
+<div class="stat"><b>₹${sales.toFixed(0)}</b>Total Sales</div><div class="stat"><b>₹${commission.toFixed(0)}</b>Your 10% Commission</div><div class="stat"><b>${orders.length}</b>Orders</div><div class="stat"><b>${users.filter(u=>u.role==="seller").length}</b>Sellers</div></div>
+<h3>Product Approval</h3>${products.map(p=>`<div class="adminbox"><b>${esc(p.name)}</b> • ${esc(p.brand)} • ₹${p.price}<br>Seller: ${esc(p.seller)} • Cost: ₹${p.cost||0} • Stock: ${p.stock}<br>Status: <b>${p.status}</b><br><button class="btn" onclick="setStatus(${p.id},'approved')">Approve</button> <button class="btn" onclick="setStatus(${p.id},'rejected')">Reject</button></div>`).join("")}
+<h3>Orders</h3>${orders.map(o=>`<div class="adminbox"><b>Order #${o.id}</b> • ₹${o.total}<br>Customer: ${esc(o.name)} • ${esc(o.phone)}<br>📍 ${esc(o.address)}, ${esc(o.city)}, ${esc(o.pin)}<br>💳 ${esc(o.payment)} • ${esc(o.paymentStatus)}<br>Status: <b>${esc(o.status)}</b><br>${o.items.map(i=>esc(i.product)+" × "+i.qty).join(", ")}<br><select onchange="changeOrder(${o.id},this.value)"><option>Change status</option><option>Confirmed</option><option>Packed</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select></div>`).join("")||"<p>No orders.</p>"}
+<h3>Users</h3>${users.map(u=>`<div class="adminbox"><b>${esc(u.name)}</b> • ${u.role} • ${esc(u.email)} • ${esc(u.phone||"")}</div>`).join("")}
+<button class="btn" onclick="logout()">Logout</button>`;
+}
+function setStatus(id,status){let p=products.find(x=>x.id===id);if(p)p.status=status;save();adminDash();showProducts();}
+function changeOrder(id,status){let o=orders.find(x=>x.id===id);if(o)o.status=status;saveOrders();adminDash();}
+async function logout(){await onlineLogout();me=null;saveMe();updateAccountButton();closeM("dashboardModal");alert("Logged out.");}
+function closeM(id){document.getElementById(id).style.display="none";}
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeM(m.id)}));
+async function bootSavedData(){
+  const a=await acGet("products",null),b=await acGet("users",null),c=await acGet("orders",null),d=await acGet("cart",null),e=await acGet("me",null);
+  if(a)products=a;if(b)users=b;if(c)orders=c;if(d)cart=d;if(e)me=e;
+  if(!products || !products.length){
+    products=demo.map((x,i)=>({id:i+1,name:x[0],brand:x[1],cat:x[2],price:x[3],image:x[4],seller:"Archit Cosmetic",status:"approved",stock:100,cost:0}));
+    save();
+  }
+  if(!users.some(u=>u.email==="admin@architcosmetic.local")){
+    users.push({id:"admin",name:"Archit Admin",email:"admin@architcosmetic.local",phone:"8858824277",password:"Admin@12345",role:"admin"});
+    saveUsers();
+  }
+  showProducts();saveCart();updateAccountButton();
+  window.addEventListener("beforeunload",()=>{try{
+    localStorage.setItem("ac_products",JSON.stringify(products));
+    localStorage.setItem("ac_users",JSON.stringify(users));
+    localStorage.setItem("ac_orders",JSON.stringify(orders));
+    localStorage.setItem("ac_cart",JSON.stringify(cart));
+    if(me)saveMe();
+  }catch(e){}});
+}
+bootSavedData();
+</script>
+
+<script>
+/* ===== ARCHIT COSMETIC ONLINE BACKEND BRIDGE ===== */
+const API_BASE="";
+async function api(path, options={}) {
+  const r=await fetch(API_BASE+path,{credentials:"include",headers:{"Content-Type":"application/json",...(options.headers||{})},...options});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(data.error||"Server error");
+  return data;
+}
+async function onlineLoad(){
+  try{
+    const s=await api("/api/bootstrap");
+    if(s.products?.length){products=s.products;save();}
+    if(s.user){me=s.user;saveMe();}
+    updateAccountButton();showProducts();saveCart();
+  }catch(e){console.warn("Online backend unavailable; local mode:",e.message);}
+}
+async function onlineSignup(payload){
+  return api("/api/auth/signup",{method:"POST",body:JSON.stringify(payload)});
+}
+async function onlineLogin(payload){
+  return api("/api/auth/login",{method:"POST",body:JSON.stringify(payload)});
+}
+async function onlineLogout(){
+  try{await api("/api/auth/logout",{method:"POST"});}catch(e){}
+}
+async function onlineCreateOrder(order){
+  return api("/api/orders",{method:"POST",body:JSON.stringify(order)});
+}
+async function onlineCreateProduct(product){
+  return api("/api/products",{method:"POST",body:JSON.stringify(product)});
+}
+async function onlineDeleteProduct(id){
+  return api("/api/products/"+id,{method:"DELETE"});
+}
+onlineLoad();
+</script>
+</body>
+</html>

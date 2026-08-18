@@ -1,0 +1,12 @@
+{
+  "name": "archit-cosmetic-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "description": "Online backend for Archit Cosmetic Marketplace using Node.js built-in HTTP server and JSON database."
+}
